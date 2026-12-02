@@ -24,7 +24,7 @@ class TaskPriority(str, Enum):
 
 
 def _clean_title(value: str) -> str:
-    if not value:
+    if not value or not value.strip():
         raise ValueError("title must not be blank")
     value = value.strip()
     if len(value) > TITLE_MAX_LENGTH:
